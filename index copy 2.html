@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ayush Kumar — ERPNext & AI Systems Developer</title>
+  <meta name="description"
+    content="I build AI-integrated ERP systems and industrial automation platforms. Based in Ahmedabad, working at the intersection of Frappe, LLMs, and factory-floor data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --ink: #0F0F0F;
+      --ink-2: #3A3A3A;
+      --ink-3: #6B6B6B;
+      --ink-4: #9A9A9A;
+      --paper: #F5F3EE;
+      --paper-2: #EDEAE2;
+      --paper-3: #E4E0D6;
+      --white: #FAFAF8;
+      --accent: #1A3A2A;
+      --accent-l: #2D6347;
+      --accent-bg: #E8F0EB;
+      --amber: #C17B2A;
+      --amber-bg: #F5EDD8;
+      --red: #C0392B;
+      --red-bg: #F9EEEC;
+      --rule: rgba(15, 15, 15, 0.1);
+      --radius: 6px;
+      --radius-lg: 12px;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    /* ─── RESET ─── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 68px;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--paper);
+      color: var(--ink-2);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--paper);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--paper-3);
+      border-radius: 2px;
+    }
+
+    /* ─── PROGRESS ─── */
+    #progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      z-index: 9999;
+      background: var(--accent);
+      width: 0%;
+      transition: width .08s linear;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(245, 243, 238, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-logo-dot {
+      color: var(--accent);
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.875rem;
+      color: var(--ink-3);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-links a:hover {
+      background: var(--paper-2);
+      color: var(--ink);
+    }
+
+    .nav-links a.active {
+      background: var(--paper-2);
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      padding: 0.45rem 1.1rem;
+      border-radius: 100px;
+      border: none;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .hamburger {
+      display: none;
+      border: none;
+      background: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      background: var(--ink);
+      transition: .25s;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding: 140px 2rem 100px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-sup {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-4);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .hero-sup::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--ink-4);
+    }
+
+    .hero-h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 5.5vw, 4.6rem);
+      color: var(--ink);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      max-width: 820px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--accent-l);
+    }
+
+    .hero-body {
+      font-size: 1.05rem;
+      color: var(--ink-3);
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 3rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 100px;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: none;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .btn-dark:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 100px;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 0.875rem;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink-3);
+      background: var(--paper-2);
+    }
+
+    /* hero meta strip */
+    .hero-meta {
+      margin-top: 5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .hero-meta-item {}
+
+    .hero-meta-num {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .hero-meta-label {
+      font-size: 0.78rem;
+      color: var(--ink-4);
+      margin-top: 0.2rem;
+    }
+
+    .hero-meta-divider {
+      width: 1px;
+      height: 40px;
+      background: var(--rule);
+    }
+
+    .hero-currently {
+      margin-left: auto;
+      max-width: 240px;
+      font-size: 0.8rem;
+      color: var(--ink-3);
+      line-height: 1.6;
+    }
+
+    .hero-currently strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-l);
+      margin-right: 0.4rem;
+      vertical-align: middle;
+      animation: pulse 2.5s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.8);
+      }
+    }
+
+    /* ─── SECTION COMMONS ─── */
+    .section {
+      padding: 5rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-4);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+      max-width: 60px;
+    }
+
+    /* ─── WORK STRIP ─── */
+    .work-strip {
+      background: var(--paper-2);
+    }
+
+    /* ─── PROJECT GRID ─── */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--rule);
+    }
+
+    .proj-cell {
+      background: var(--paper);
+      padding: 2.5rem;
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .proj-cell:hover {
+      background: var(--white);
+    }
+
+    .proj-num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-4);
+      margin-bottom: 1rem;
+    }
+
+    .proj-tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      background: var(--paper-2);
+      border-radius: 4px;
+      font-size: 0.72rem;
+      color: var(--ink-3);
+      margin-bottom: 0.75rem;
+    }
+
+    .proj-tag.green {
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+
+    .proj-tag.amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .proj-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+      font-weight: 400;
+    }
+
+    .proj-desc {
+      font-size: 0.875rem;
+      color: var(--ink-3);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    .proj-metric {
+      font-size: 0.78rem;
+      color: var(--accent-l);
+      font-weight: 500;
+    }
+
+    .proj-techs {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .proj-tech {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 3px;
+      background: var(--paper-2);
+      color: var(--ink-3);
+    }
+
+    .proj-cell-large {
+      grid-column: span 2;
+      background: var(--accent);
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proj-cell-large:hover {
+      background: var(--accent);
+    }
+
+    .proj-cell-large .proj-num {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .proj-cell-large .proj-tag {
+      background: rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .proj-cell-large .proj-title {
+      color: #fff;
+      font-size: 1.8rem;
+    }
+
+    .proj-cell-large .proj-desc {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .proj-cell-large .proj-metric {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .proj-cell-large .proj-tech {
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* decorative grid background on large cell */
+    .proj-cell-large::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .proj-cell-large>* {
+      position: relative;
+    }
+
+    .proj-large-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* ─── APPROACH ─── */
+    .approach {
+      background: var(--white);
+    }
+
+    .approach-split {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .approach-sidebar h2 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--ink);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .approach-sidebar p {
+      font-size: 0.875rem;
+      color: var(--ink-3);
+      line-height: 1.7;
+      margin-top: 1rem;
+    }
+
+    .approach-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .approach-item {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .approach-item:first-child {
+      border-top: 1px solid var(--rule);
+    }
+
+    .approach-idx {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-4);
+      padding-top: 0.15rem;
+    }
+
+    .approach-body h4 {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .approach-body p {
+      font-size: 0.855rem;
+      color: var(--ink-3);
+      line-height: 1.65;
+    }
+
+    /* ─── STACK ─── */
+    .stack-section {
+      background: var(--paper-2);
+    }
+
+    .stack-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--rule);
+    }
+
+    .stack-col {
+      background: var(--paper-2);
+      padding: 2rem;
+    }
+
+    .stack-col-head {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .stack-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .stack-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stack-name {
+      font-size: 0.875rem;
+      color: var(--ink-2);
+    }
+
+    .stack-level {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-4);
+    }
+
+    .stack-level.expert {
+      color: var(--accent-l);
+    }
+
+    .stack-level.strong {
+      color: var(--ink-3);
+    }
+
+    /* ─── CASE STUDY ─── */
+    .case-section {
+      background: var(--paper);
+    }
+
+    .case-tabs-row {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 3rem;
+      overflow-x: auto;
+    }
+
+    .case-tab {
+      padding: 0.6rem 1.25rem;
+      border: none;
+      background: transparent;
+      font-size: 0.85rem;
+      color: var(--ink-3);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+
+    .case-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .case-tab:hover {
+      color: var(--ink);
+    }
+
+    .case-panel {
+      display: none;
+    }
+
+    .case-panel.active {
+      display: grid;
+      grid-template-columns: 5fr 4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .case-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-4);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .case-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--ink);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .case-section-h {
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-4);
+      margin: 1.25rem 0 0.5rem;
+    }
+
+    .case-text {
+      font-size: 0.875rem;
+      color: var(--ink-2);
+      line-height: 1.75;
+    }
+
+    .case-result-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+    }
+
+    .case-result {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.855rem;
+      color: var(--ink-2);
+    }
+
+    .case-result::before {
+      content: '→';
+      color: var(--accent-l);
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      margin-top: 0.1rem;
+    }
+
+    .case-techs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.5rem;
+    }
+
+    .case-tech {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 0.2rem 0.55rem;
+      background: var(--paper-2);
+      border-radius: 3px;
+      color: var(--ink-3);
+    }
+
+    .case-visual-pane {
+      position: sticky;
+      top: 80px;
+    }
+
+    .case-visual-card {
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .cv-bar {
+      background: var(--paper-3);
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cv-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .cv-body {
+      padding: 1.5rem;
+    }
+
+    .cv-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .cv-stat {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 0.85rem;
+      text-align: center;
+    }
+
+    .cv-stat-n {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .cv-stat-l {
+      font-size: 0.68rem;
+      color: var(--ink-4);
+      margin-top: 0.2rem;
+    }
+
+    .cv-chart {
+      height: 80px;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: flex-end;
+      padding: 0.5rem 0.5rem 0;
+      gap: 3px;
+    }
+
+    .cv-bar-item {
+      flex: 1;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .cv-chat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .cv-chat-q {
+      background: var(--accent-bg);
+      border-radius: 8px 8px 2px 8px;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.78rem;
+      color: var(--accent);
+      align-self: flex-end;
+      max-width: 90%;
+    }
+
+    .cv-chat-a {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 2px 8px 8px 8px;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.78rem;
+      color: var(--ink-2);
+      max-width: 95%;
+    }
+
+    .cv-chat-tool {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--accent-l);
+      background: var(--accent-bg);
+      padding: 0.35rem 0.65rem;
+      border-radius: 4px;
+      align-self: flex-start;
+    }
+
+    /* ─── TIMELINE ─── */
+    .timeline-section {
+      background: var(--white);
+    }
+
+    .tl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 2rem;
+    }
+
+    .tl-row {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 2rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+    }
+
+    .tl-row:first-child {
+      border-top: 1px solid var(--rule);
+    }
+
+    .tl-year {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-4);
+      letter-spacing: 0.04em;
+      padding-top: 0.1rem;
+    }
+
+    .tl-content {}
+
+    .tl-role {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .tl-company {
+      font-size: 0.85rem;
+      color: var(--accent-l);
+      margin-bottom: 0.5rem;
+    }
+
+    .tl-desc {
+      font-size: 0.855rem;
+      color: var(--ink-3);
+      line-height: 1.65;
+      max-width: 600px;
+    }
+
+    .tl-now {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.68rem;
+      color: var(--accent-l);
+      background: var(--accent-bg);
+      padding: 0.1rem 0.5rem;
+      border-radius: 100px;
+      margin-bottom: 0.35rem;
+    }
+
+    /* ─── CONTACT ─── */
+    .contact-section {
+      background: var(--paper-2);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+    }
+
+    .contact-left h2 {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      color: var(--ink);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .contact-left p {
+      font-size: 0.9rem;
+      color: var(--ink-3);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.875rem;
+      color: var(--ink-2);
+      transition: color 0.15s;
+    }
+
+    .contact-link:first-child {
+      border-top: 1px solid var(--rule);
+    }
+
+    .contact-link:hover {
+      color: var(--accent-l);
+    }
+
+    .contact-link-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--paper-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .contact-link-arrow {
+      margin-left: auto;
+      font-size: 0.8rem;
+      color: var(--ink-4);
+    }
+
+    /* form */
+    .contact-form {}
+
+    .cf-row {
+      margin-bottom: 1rem;
+    }
+
+    .cf-row label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
+    }
+
+    .cf-row input,
+    .cf-row textarea,
+    .cf-row select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--paper-3);
+      border-radius: var(--radius);
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+    }
+
+    .cf-row input:focus,
+    .cf-row textarea:focus,
+    .cf-row select:focus {
+      border-color: var(--accent-l);
+      box-shadow: 0 0 0 3px rgba(45, 99, 71, 0.1);
+    }
+
+    .cf-row textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .cf-error {
+      display: none;
+      font-size: 0.72rem;
+      color: var(--red);
+      margin-top: 0.25rem;
+    }
+
+    .cf-submit {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background 0.15s;
+    }
+
+    .cf-submit:hover {
+      background: var(--accent);
+    }
+
+    .cf-success {
+      display: none;
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    .cf-success-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .cf-success h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .cf-success p {
+      font-size: 0.875rem;
+      color: var(--ink-3);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink);
+      color: rgba(255, 255, 255, 0.5);
+      padding: 2.5rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+    }
+
+    /* ─── BACK TO TOP ─── */
+    #back-top {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      z-index: 99;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      font-size: 0.85rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    #back-top:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    #back-top.visible {
+      display: flex;
+    }
+
+    /* ─── SCROLL REVEALS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s, transform 0.55s;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-l {
+      opacity: 0;
+      transform: translateX(-18px);
+      transition: opacity 0.55s, transform 0.55s;
+    }
+
+    .reveal-l.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── MOBILE NAV ─── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+      z-index: 99;
+      flex-direction: column;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 1rem 2rem;
+      font-size: 0.95rem;
+      color: var(--ink-2);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* ─── READING NOTE ─── */
+    .reading-note {
+      background: var(--amber-bg);
+      border-left: 3px solid var(--amber);
+      padding: 0.75rem 1.25rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-top: 2rem;
+      font-size: 0.82rem;
+      color: var(--amber);
+      max-width: 480px;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .proj-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .proj-cell-large {
+        grid-column: 1;
+      }
+
+      .proj-large-inner {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .approach-split {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .stack-cols {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .case-panel.active {
+        grid-template-columns: 1fr;
+      }
+
+      .case-visual-pane {
+        display: none;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero-meta {
+        gap: 1.5rem;
+      }
+
+      .hero-currently {
+        margin-left: 0;
+        max-width: 100%;
+      }
+
+      .tl-row {
+        grid-template-columns: 80px 1fr;
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-h1 {
+        font-size: 2.4rem;
+      }
+
+      .stack-cols {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 3.5rem 1.25rem;
+      }
+
+      .hero {
+        padding: 110px 1.25rem 70px;
+      }
+
+      .hero-meta-divider {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .reveal,
+      .reveal-l {
+        opacity: 1;
+        transform: none;
+      }
+
+      .live-dot {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="progress"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-wrap">
+      <a href="#" class="nav-logo">
+        Ayush Kumar <span class="nav-logo-dot">·</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#cases">Case Studies</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Get in touch</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#work" onclick="closeMobile()">Work</a>
+    <a href="#approach" onclick="closeMobile()">Approach</a>
+    <a href="#stack" onclick="closeMobile()">Stack</a>
+    <a href="#cases" onclick="closeMobile()">Case Studies</a>
+    <a href="#timeline" onclick="closeMobile()">Timeline</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-sup">ERPNext · AI Systems · Industrial Automation</p>
+    <h1 class="hero-h1">
+      I build software that connects<br>
+      <em>factory floors</em> to AI-powered<br>
+      ERP systems.
+    </h1>
+    <p class="hero-body">
+      Based in Ahmedabad. For the past two years I've worked at Keepsake Automation — shipping custom Frappe apps,
+      wiring KUKA robot telemetry into AWS pipelines, and most recently building an AI assistant that lets non-technical
+      staff query live ERP data in plain English.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-dark" onclick="downloadResume()">Download resume</button>
+      <a href="#work" class="btn-ghost">See the work →</a>
+    </div>
+
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-num">2+</div>
+        <div class="hero-meta-label">Years in production ERP development</div>
+      </div>
+      <div class="hero-meta-divider"></div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-num">8+</div>
+        <div class="hero-meta-label">Custom Frappe apps shipped</div>
+      </div>
+      <div class="hero-meta-divider"></div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-num">3</div>
+        <div class="hero-meta-label">Production IoT → cloud pipelines</div>
+      </div>
+      <div class="hero-currently">
+        <span class="live-dot"></span>
+        <strong>Currently building:</strong><br>
+        An MCP server exposing ERPNext as typed tools for LLM agents — with RBAC, streaming responses, and 120+ tool
+        categories across HR, Sales, Inventory, and Accounts.
+      </div>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section class="section work-strip" id="work">
+    <div class="section-inner">
+      <div class="section-label">Selected projects</div>
+
+      <div class="proj-grid reveal">
+        <!-- Large featured project -->
+        <div class="proj-cell-large">
+          <div class="proj-large-inner">
+            <div>
+              <div class="proj-num">01</div>
+              <span class="proj-tag">AI · ERPNext · MCP</span>
+              <h3 class="proj-title">AI Assistant for ERPNext</h3>
+              <p class="proj-desc">
+                Non-technical staff couldn't access ERP data without a developer writing a report for them. I built an
+                AI assistant — embedded inside Frappe — that takes natural-language queries, calls live ERPNext tools
+                via the Model Context Protocol, and returns structured answers with clickable document links. It
+                respects Frappe's role-based permissions natively.
+              </p>
+              <p class="proj-metric">60% reduction in report generation time · Used daily in production</p>
+              <div class="proj-techs">
+                <span class="proj-tech">Python</span>
+                <span class="proj-tech">ERPNext</span>
+                <span class="proj-tech">MCP Protocol</span>
+                <span class="proj-tech">OpenAI API</span>
+                <span class="proj-tech">JavaScript</span>
+              </div>
+            </div>
+            <div>
+              <div class="proj-num">The problem, plainly</div>
+              <p class="proj-desc" style="margin-top:0.5rem">
+                Frappe's document model is powerful but opaque to anyone who didn't build it. Every data request — "show
+                me overdue POs this month" — meant a developer interruption. Multiply that across HR, Accounts, and
+                Operations and it's hours lost daily.<br><br>
+                The solution needed to work within existing permissions (not bypass them), handle ambiguous queries
+                gracefully, and fail visibly when it couldn't help rather than silently returning wrong data.
+              </p>
+              <div class="reading-note">
+                The hardest part wasn't the AI — it was making intent classification reliable enough that an Accounts
+                user asking about "pending bills" never saw inventory data, even with overlapping terminology.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WeldDB -->
+        <div class="proj-cell reveal">
+          <div class="proj-num">02</div>
+          <span class="proj-tag green">IoT · AWS · Full Stack</span>
+          <h3 class="proj-title">WeldMetrix — Welding Data Platform</h3>
+          <p class="proj-desc">
+            KUKA robot welding data was trapped in proprietary machine logs. I built an ingestion pipeline (FTP → Lambda
+            → S3 → MySQL) with a React dashboard for QA review. Defects are now traceable to specific weld parameters in
+            seconds rather than hours.
+          </p>
+          <p class="proj-metric">40% faster QA review · Zero manual data entry</p>
+          <div class="proj-techs">
+            <span class="proj-tech">AWS Lambda</span>
+            <span class="proj-tech">S3</span>
+            <span class="proj-tech">Python</span>
+            <span class="proj-tech">MySQL</span>
+            <span class="proj-tech">React</span>
+            <span class="proj-tech">CloudWatch</span>
+          </div>
+        </div>
+
+        <!-- Employee Assessment
+        <div class="proj-cell reveal">
+          <div class="proj-num">03</div>
+          <span class="proj-tag amber">ERPNext · HR</span>
+          <h3 class="proj-title">Employee Assessment Portal</h3>
+          <p class="proj-desc">
+            HR ran paper assessments entered manually into spreadsheets. Built a custom ERPNext application —
+            configurable assessment templates, a self-service employee portal, and manager dashboards with longitudinal
+            trend data. Fully upgrade-safe; no core modifications.
+          </p>
+          <p class="proj-metric">100% paperless · 3× faster review cycle</p>
+          <div class="proj-techs">
+            <span class="proj-tech">Frappe</span>
+            <span class="proj-tech">Python</span>
+            <span class="proj-tech">Jinja2</span>
+            <span class="proj-tech">MariaDB</span>
+          </div>
+        </div> -->
+
+        <!-- Manufacturing Workflows -->
+        <div class="proj-cell reveal">
+          <div class="proj-num">03</div>
+          <span class="proj-tag">ERPNext · Automation</span>
+          <h3 class="proj-title">Manufacturing Workflow Automation</h3>
+          <p class="proj-desc">
+            Manual hand-offs between Production, QA, and Dispatch caused errors and ~3 hours of overhead per day. Built
+            multi-step ERPNext workflow automations with server scripts, email/SMS triggers at each transition, and
+            role-based approval chains.
+          </p>
+          <p class="proj-metric">−3 hrs/day manual overhead · 4 departments automated</p>
+          <div class="proj-techs">
+            <span class="proj-tech">ERPNext Workflows</span>
+            <span class="proj-tech">Python</span>
+            <span class="proj-tech">JavaScript</span>
+            <span class="proj-tech">Jinja2</span>
+          </div>
+        </div>
+
+        <!-- Telemetry Dashboard -->
+        <div class="proj-cell reveal">
+          <div class="proj-num">04</div>
+          <span class="proj-tag green">IoT · React · AWS</span>
+          <h3 class="proj-title">Real-Time Production Dashboard</h3>
+          <p class="proj-desc">
+            Production managers had no live view across shifts. Lambda ingestion → SNS → S3 → REST API → React charts
+            with WebSocket updates. CloudWatch feeds the alerting layer. Automated shift-end reports email management
+            every morning.
+          </p>
+          <p class="proj-metric">Live across 3 shifts · 50% faster incident response</p>
+          <div class="proj-techs">
+            <span class="proj-tech">React</span>
+            <span class="proj-tech">AWS SNS</span>
+            <span class="proj-tech">Lambda</span>
+            <span class="proj-tech">Node.js</span>
+            <span class="proj-tech">Recharts</span>
+          </div>
+        </div>
+
+        <!-- MCP Server -->
+        <div class="proj-cell reveal">
+          <div class="proj-num">05</div>
+          <span class="proj-tag amber">AI · Architecture</span>
+          <h3 class="proj-title">Custom MCP Server for ERPNext + IoT</h3>
+          <p class="proj-desc">
+            Built an MCP server exposing both ERPNext and IoT telemetry as typed tools for LLM agents. Handles
+            HMAC-signed context bundles, enforces Frappe RBAC via <code
+              style="font-family:var(--font-mono);font-size:.8em">frappe.set_user()</code>, and supports streaming
+            responses for long queries.
+          </p>
+          <p class="proj-metric">120+ tool categories · Unified context layer for AI agents</p>
+          <div class="proj-techs">
+            <span class="proj-tech">MCP Protocol</span>
+            <span class="proj-tech">Python</span>
+            <span class="proj-tech">Frappe</span>
+            <span class="proj-tech">Node.js</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="section approach" id="approach">
+    <div class="section-inner">
+      <div class="section-label">How I work</div>
+      <div class="approach-split">
+        <div class="approach-sidebar reveal-l">
+          <h2>Some opinions I've developed building production systems</h2>
+          <p>After two years building Frappe apps and wiring IoT into AWS, a few things have become consistent enough to
+            call principles.</p>
+        </div>
+        <div class="approach-items">
+          <div class="approach-item reveal">
+            <div class="approach-idx">01</div>
+            <div class="approach-body">
+              <h4>Permissions are architecture, not an afterthought</h4>
+              <p>In the AI ERP assistant, the most critical design decision wasn't the LLM or the tool schema — it was
+                running every query under <code
+                  style="font-family:var(--font-mono);font-size:.85em">frappe.set_user()</code> so Frappe's permission
+                engine applies natively. The AI cannot surface data the user doesn't already have access to. This has to
+                be designed in from day one, not bolted on after.</p>
+            </div>
+          </div>
+          <div class="approach-item reveal">
+            <div class="approach-idx">02</div>
+            <div class="approach-body">
+              <h4>Don't modify ERPNext core</h4>
+              <p>Every customisation I've built lives in a separate Frappe app. This isn't just principle — it's
+                pragmatic. Clients upgrade ERPNext; a single core patch breaks on the next release and you spend days
+                untangling it. Custom apps, hooks, and fixtures can upgrade cleanly. I have not shipped a single core
+                modification in two years of production deployments.</p>
+            </div>
+          </div>
+          <div class="approach-item reveal">
+            <div class="approach-idx">03</div>
+            <div class="approach-body">
+              <h4>AI should fail loudly, not silently return wrong answers</h4>
+              <p>The most dangerous failure mode for an AI assistant in an ERP is confidently returning the wrong data.
+                I build explicit intent classification so the system knows what it doesn't understand, and surfaces that
+                to the user rather than hallucinating an answer. A "I can't answer that" is far better than a wrong PO
+                total.</p>
+            </div>
+          </div>
+          <div class="approach-item reveal">
+            <div class="approach-idx">04</div>
+            <div class="approach-body">
+              <h4>Factory floor constraints are different from web app constraints</h4>
+              <p>Industrial systems run in environments with flaky connectivity, proprietary data formats, and operators
+                who can't stop work to troubleshoot an app. The telemetry pipeline I built buffers locally and retries —
+                it cannot lose data. The dashboard was designed for a large monitor on a factory floor, not a laptop.
+                The constraints of operational technology are real and worth understanding.</p>
+            </div>
+          </div>
+          <div class="approach-item reveal">
+            <div class="approach-idx">05</div>
+            <div class="approach-body">
+              <h4>The ERP is the source of truth — don't duplicate it</h4>
+              <p>A common mistake is building a separate reporting database and trying to keep it in sync. I've seen
+                this fail repeatedly. The right approach is to query ERPNext directly (with appropriate caching),
+                respect its document model, and surface data through its permission layer. This is what the MCP server
+                does — ERPNext as typed tools, not a copy of ERPNext.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="section stack-section" id="stack">
+    <div class="section-inner">
+      <div class="section-label">Tech stack</div>
+      <div class="stack-cols reveal">
+        <div class="stack-col">
+          <div class="stack-col-head">ERP / Frappe</div>
+          <div class="stack-items">
+            <div class="stack-item">
+              <span class="stack-name">ERPNext / Frappe</span>
+              <span class="stack-level expert">Expert</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">Custom Apps</span>
+              <span class="stack-level expert">Expert</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">DocTypes & Workflows</span>
+              <span class="stack-level expert">Expert</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">Frappe REST API</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">Jinja Print Formats</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">Server & Client Scripts</span>
+              <span class="stack-level expert">Expert</span>
+            </div>
+          </div>
+        </div>
+        <div class="stack-col">
+          <div class="stack-col-head">AI / LLM Systems</div>
+          <div class="stack-items">
+            <div class="stack-item">
+              <span class="stack-name">MCP Protocol</span>
+              <span class="stack-level expert">Expert</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">OpenAI API</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">Tool / Function Calling</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">RAG Systems</span>
+              <span class="stack-level">Working knowledge</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">Prompt Engineering</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">Agent Orchestration</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+          </div>
+        </div>
+        <div class="stack-col">
+          <div class="stack-col-head">Cloud & Infrastructure</div>
+          <div class="stack-items">
+            <div class="stack-item">
+              <span class="stack-name">AWS Lambda</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">S3 / SNS / CloudWatch</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">Docker</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">Python</span>
+              <span class="stack-level expert">Expert</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">Node.js</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">MySQL / MariaDB</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+          </div>
+        </div>
+        <div class="stack-col">
+          <div class="stack-col-head">Frontend</div>
+          <div class="stack-items">
+            <div class="stack-item">
+              <span class="stack-name">JavaScript</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">React</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">HTML / CSS</span>
+              <span class="stack-level expert">Expert</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">Frappe UI (desk)</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+          </div>
+        </div>
+        <div class="stack-col">
+          <div class="stack-col-head">Industrial / IoT</div>
+          <div class="stack-items">
+            <div class="stack-item">
+              <span class="stack-name">KUKA Robot Data</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">Telemetry Pipelines</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">FTP/SFTP Ingestion</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">Time-series Analysis</span>
+              <span class="stack-level">Working knowledge</span>
+            </div>
+          </div>
+        </div>
+        <div class="stack-col">
+          <div class="stack-col-head">Other</div>
+          <div class="stack-items">
+            <div class="stack-item">
+              <span class="stack-name">Laravel / PHP</span>
+              <span class="stack-level strong">Strong</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">PostgreSQL</span>
+              <span class="stack-level">Working knowledge</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">Redis</span>
+              <span class="stack-level">Working knowledge</span>
+            </div>
+            <div class="stack-item">
+              <span class="stack-name">Git / GitHub</span>
+              <span class="stack-level expert">Expert</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section class="section case-section" id="cases">
+    <div class="section-inner">
+      <div class="section-label">Case studies</div>
+      <div class="case-tabs-row">
+        <button class="case-tab active" data-case="welddb">WeldMetrix Platform</button>
+        <button class="case-tab" data-case="ai">AI ERP Assistant</button>
+        <button class="case-tab" data-case="assess">Assessment Portal</button>
+        <button class="case-tab" data-case="mcp">MCP Architecture</button>
+      </div>
+
+      <!-- WeldDB -->
+      <div class="case-panel active" id="case-welddb">
+        <div>
+          <div class="case-kicker">Industrial · IoT · AWS</div>
+          <h3 class="case-title">Turning robot logs into actionable quality data</h3>
+          <div class="case-section-h">The situation</div>
+          <p class="case-text">Keepsake Automation's KUKA welding robots produced rich operational data with every weld
+            — arc voltage, wire feed speed, weld time, current. But it was stored in proprietary machine logs that only
+            the robot's own software could read. QA engineers reviewed quality on a per-batch basis by manually
+            cross-referencing paper printouts with an Excel file. Tracing a defect back to the specific weld parameters
+            that caused it could take most of a shift.</p>
+          <div class="case-section-h">What I built</div>
+          <p class="case-text">A serverless ingestion pipeline that collects machine exports via FTP every few minutes,
+            normalises the proprietary format into structured records, and stores them in S3 (raw) and MySQL
+            (queryable). A React dashboard consumes a lightweight Node.js REST API and renders live weld trends with
+            configurable alert thresholds. CloudWatch handles anomaly detection — out-of-spec readings trigger email and
+            SMS notifications before a QA engineer sees the physical weld.</p>
+          <div class="case-section-h">The technical decisions that mattered</div>
+          <p class="case-text">The ingestion layer buffers locally before uploading — if connectivity drops (which it
+            does on a factory floor), no data is lost. The raw S3 layer exists so we can re-process historical data with
+            different normalisation logic as requirements evolve without re-running machines. The dashboard was built
+            for a large monitor on the factory floor, not a laptop — font sizes, chart density, and alert prominence
+            were all tuned for that environment.</p>
+          <div class="case-section-h">Results</div>
+          <div class="case-result-list">
+            <div class="case-result">QA review time reduced by 40% — reviewers now see a sortable list of flagged welds
+              rather than cross-referencing paper</div>
+            <div class="case-result">Zero manual data entry — 100% automated capture from machine to dashboard</div>
+            <div class="case-result">Defect traceability in seconds — click a defect, see the exact weld parameters
+            </div>
+            <div class="case-result">99.2% system uptime across 3 production shifts</div>
+          </div>
+          <div class="case-section-h">Stack</div>
+          <div class="case-techs-row">
+            <span class="case-tech">Python</span>
+            <span class="case-tech">AWS Lambda</span>
+            <span class="case-tech">AWS S3</span>
+            <span class="case-tech">MySQL</span>
+            <span class="case-tech">React</span>
+            <span class="case-tech">Node.js</span>
+            <span class="case-tech">CloudWatch</span>
+            <span class="case-tech">Docker</span>
+          </div>
+        </div>
+        <div class="case-visual-pane">
+          <div class="case-visual-card">
+            <div class="cv-bar">
+              <div class="cv-dot" style="background:#FF5F57"></div>
+              <div class="cv-dot" style="background:#FFBD2E"></div>
+              <div class="cv-dot" style="background:#28CA41"></div>
+            </div>
+            <div class="cv-body">
+              <div class="cv-stat-row">
+                <div class="cv-stat">
+                  <div class="cv-stat-n" style="color:#2D6347">99.2%</div>
+                  <div class="cv-stat-l">Uptime</div>
+                </div>
+                <div class="cv-stat">
+                  <div class="cv-stat-n" style="color:#C17B2A">1.2s</div>
+                  <div class="cv-stat-l">Avg latency</div>
+                </div>
+                <div class="cv-stat">
+                  <div class="cv-stat-n">8K+</div>
+                  <div class="cv-stat-l">Welds/day</div>
+                </div>
+              </div>
+              <div style="font-size:0.68rem;color:var(--ink-4);margin-bottom:0.4rem;font-family:var(--font-mono)">Arc
+                voltage — last 12 hrs</div>
+              <div class="cv-chart">
+                <div class="cv-bar-item" style="height:50%;background:#2D6347;opacity:0.6"></div>
+                <div class="cv-bar-item" style="height:65%;background:#2D6347;opacity:0.6"></div>
+                <div class="cv-bar-item" style="height:55%;background:#2D6347;opacity:0.6"></div>
+                <div class="cv-bar-item" style="height:80%;background:#C17B2A;opacity:0.8"></div>
+                <div class="cv-bar-item" style="height:70%;background:#2D6347;opacity:0.6"></div>
+                <div class="cv-bar-item" style="height:90%;background:#2D6347;opacity:0.6"></div>
+                <div class="cv-bar-item" style="height:60%;background:#C0392B;opacity:0.7"></div>
+                <div class="cv-bar-item" style="height:75%;background:#2D6347;opacity:0.6"></div>
+                <div class="cv-bar-item" style="height:85%;background:#2D6347;opacity:0.6"></div>
+                <div class="cv-bar-item" style="height:70%;background:#C17B2A;opacity:0.8"></div>
+                <div class="cv-bar-item" style="height:60%;background:#2D6347;opacity:0.6"></div>
+              </div>
+              <div style="display:flex;gap:1rem;margin-top:0.6rem;font-size:0.65rem;color:var(--ink-4)">
+                <span style="display:flex;align-items:center;gap:0.3rem"><span
+                    style="width:8px;height:8px;background:#2D6347;border-radius:2px;opacity:0.6;display:inline-block"></span>Normal</span>
+                <span style="display:flex;align-items:center;gap:0.3rem"><span
+                    style="width:8px;height:8px;background:#C17B2A;border-radius:2px;opacity:0.8;display:inline-block"></span>Warning</span>
+                <span style="display:flex;align-items:center;gap:0.3rem"><span
+                    style="width:8px;height:8px;background:#C0392B;border-radius:2px;opacity:0.7;display:inline-block"></span>Alert</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI -->
+      <div class="case-panel" id="case-ai">
+        <div>
+          <div class="case-kicker">AI · ERPNext · MCP Protocol</div>
+          <h3 class="case-title">Letting non-technical staff talk to the ERP</h3>
+          <div class="case-section-h">The problem</div>
+          <p class="case-text">In most ERPNext deployments, getting data out requires either a developer to write a
+            script report or a user to navigate Frappe's List view and apply filters correctly. For non-technical staff
+            in HR, Sales, or Accounts, this is a constant friction point. Every "how many open POs do we have this
+            month?" requires a developer interruption.</p>
+          <div class="case-section-h">The architecture</div>
+          <p class="case-text">I built an MCP server that exposes ERPNext as a collection of typed tools — <code
+              style="font-family:var(--font-mono);font-size:.85em">get_doc</code>, <code
+              style="font-family:var(--font-mono);font-size:.85em">run_report</code>, <code
+              style="font-family:var(--font-mono);font-size:.85em">create_doc</code>, and about 120 more specific tools
+            across every ERPNext module. The LLM selects and calls tools based on the user's query, and the results come
+            back structured. The whole thing runs inside Frappe — the UI is a custom page embedded in the ERPNext desk,
+            and authentication is handled by the existing session.</p>
+          <p class="case-text" style="margin-top:0.75rem">The permission model is the key design decision: every tool
+            call executes under <code
+              style="font-family:var(--font-mono);font-size:.85em">frappe.set_user(request.user)</code> so Frappe's
+            native RBAC applies. The AI cannot surface data the user doesn't already have access to — it's not a bypass,
+            it's a more convenient interface to the same data.</p>
+          <div class="case-section-h">What was hard</div>
+          <p class="case-text">Intent classification. A query like "show me pending items" could mean pending Sales
+            Orders, pending Purchase Invoices, or pending tasks in the ToDo list — depending on who's asking and what
+            module they work in. Getting this right required building an intent classifier that considers the user's
+            role, their recent context, and the semantic content of the query before routing to a tool.</p>
+          <div class="case-section-h">Results</div>
+          <div class="case-result-list">
+            <div class="case-result">60% reduction in time spent generating reports across the team</div>
+            <div class="case-result">Non-technical staff can now self-serve data queries they previously needed to ask
+              developers for</div>
+            <div class="case-result">AI can create and update ERP records via natural language — with the same
+              permissions as the user</div>
+            <div class="case-result">Zero permission bypasses — Frappe's RBAC is enforced natively at the tool level
+            </div>
+          </div>
+          <div class="case-section-h">Stack</div>
+          <div class="case-techs-row">
+            <span class="case-tech">Python</span>
+            <span class="case-tech">ERPNext</span>
+            <span class="case-tech">MCP Protocol</span>
+            <span class="case-tech">OpenAI API</span>
+            <span class="case-tech">JavaScript</span>
+            <span class="case-tech">Frappe</span>
+          </div>
+        </div>
+        <div class="case-visual-pane">
+          <div class="case-visual-card">
+            <div class="cv-bar">
+              <div class="cv-dot" style="background:#FF5F57"></div>
+              <div class="cv-dot" style="background:#FFBD2E"></div>
+              <div class="cv-dot" style="background:#28CA41"></div>
+            </div>
+            <div class="cv-body">
+              <div class="cv-chat">
+                <div class="cv-chat-q">Show me all open purchase orders this month</div>
+                <div class="cv-chat-tool">→ run_report("Purchase Order", {status: "Open", month: "current"})</div>
+                <div class="cv-chat-a">Found 14 open POs totalling ₹4.2L. Top supplier: Tata Steel (3 orders). 2 overdue
+                  by more than 7 days — <span style="color:#2D6347;text-decoration:underline">PO-2025-0041</span>, <span
+                    style="color:#2D6347;text-decoration:underline">PO-2025-0038</span>.</div>
+                <div class="cv-chat-q" style="margin-top:0.5rem">Which invoices are due this week?</div>
+                <div class="cv-chat-tool">→ get_list("Purchase Invoice", {due_date: "this_week", status: "Unpaid"})
+                </div>
+                <div class="cv-chat-a">3 invoices due this week — total ₹78,400. Oldest: <span
+                    style="color:#2D6347;text-decoration:underline">PINV-2025-0219</span> (Reliance, ₹34,200, due Thu).
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assessment -->
+      <div class="case-panel" id="case-assess">
+        <div>
+          <div class="case-kicker">ERPNext · Portal · HR</div>
+          <h3 class="case-title">Replacing paper assessments with a configurable ERPNext portal</h3>
+          <div class="case-section-h">Background</div>
+          <p class="case-text">HR ran quarterly performance assessments on paper forms. Scores were manually transferred
+            to a spreadsheet, which meant the data was always slightly out of sync, prone to transcription errors, and
+            impossible to query historically. Tracking an employee's performance trend across four quarters meant
+            manually aligning four spreadsheets.</p>
+          <div class="case-section-h">Solution</div>
+          <p class="case-text">A custom Frappe app with a new DocType hierarchy: Assessment Template (configurable
+            criteria, weights, and scoring rubrics), Assessment Form (per-employee per-period), and an aggregate view
+            for managers. Employees access a web portal to self-assess; managers see a dashboard with scores, historical
+            trends, and a side-by-side comparison view. Frappe's permission system handles visibility — an employee sees
+            only their own assessments, managers see their direct reports.</p>
+          <div class="case-section-h">Key design decisions</div>
+          <p class="case-text">Everything is configurable — HR can add new assessment criteria, adjust weights, or
+            create entirely new templates without developer involvement. The scoring logic runs as a server script so it
+            can be modified without a code deployment. Historical data is preserved indefinitely and queryable through
+            Frappe's standard reporting.</p>
+          <div class="case-section-h">Results</div>
+          <div class="case-result-list">
+            <div class="case-result">Fully paperless — 100% of assessments now completed digitally</div>
+            <div class="case-result">Review cycle time cut by 3× — no manual data entry or spreadsheet consolidation
+            </div>
+            <div class="case-result">Longitudinal trend data now available for every employee across all past assessment
+              periods</div>
+            <div class="case-result">Zero core ERPNext modifications — fully upgrade-safe</div>
+          </div>
+          <div class="case-section-h">Stack</div>
+          <div class="case-techs-row">
+            <span class="case-tech">ERPNext</span>
+            <span class="case-tech">Frappe</span>
+            <span class="case-tech">Python</span>
+            <span class="case-tech">Jinja2</span>
+            <span class="case-tech">MariaDB</span>
+            <span class="case-tech">JavaScript</span>
+          </div>
+        </div>
+        <div class="case-visual-pane">
+          <div class="case-visual-card">
+            <div class="cv-bar">
+              <div class="cv-dot" style="background:#FF5F57"></div>
+              <div class="cv-dot" style="background:#FFBD2E"></div>
+              <div class="cv-dot" style="background:#28CA41"></div>
+            </div>
+            <div class="cv-body">
+              <div style="font-size:0.68rem;color:var(--ink-4);margin-bottom:1rem;font-family:var(--font-mono)">Q2 2025
+                — Assessment scores</div>
+              <div style="display:flex;flex-direction:column;gap:0.65rem">
+                <div style="display:flex;align-items:center;gap:0.75rem">
+                  <span style="width:72px;font-size:0.78rem;color:var(--ink-3)">Technical</span>
+                  <div style="flex:1;height:5px;border-radius:3px;background:var(--paper-3)">
+                    <div style="width:88%;height:100%;border-radius:3px;background:#2D6347"></div>
+                  </div>
+                  <span style="font-size:0.75rem;color:#2D6347;font-family:var(--font-mono)">88%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.75rem">
+                  <span style="width:72px;font-size:0.78rem;color:var(--ink-3)">Initiative</span>
+                  <div style="flex:1;height:5px;border-radius:3px;background:var(--paper-3)">
+                    <div style="width:92%;height:100%;border-radius:3px;background:#C17B2A"></div>
+                  </div>
+                  <span style="font-size:0.75rem;color:#C17B2A;font-family:var(--font-mono)">92%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.75rem">
+                  <span style="width:72px;font-size:0.78rem;color:var(--ink-3)">Teamwork</span>
+                  <div style="flex:1;height:5px;border-radius:3px;background:var(--paper-3)">
+                    <div style="width:83%;height:100%;border-radius:3px;background:#2D6347"></div>
+                  </div>
+                  <span style="font-size:0.75rem;color:#2D6347;font-family:var(--font-mono)">83%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.75rem">
+                  <span style="width:72px;font-size:0.78rem;color:var(--ink-3)">Leadership</span>
+                  <div style="flex:1;height:5px;border-radius:3px;background:var(--paper-3)">
+                    <div style="width:75%;height:100%;border-radius:3px;background:var(--ink-4)"></div>
+                  </div>
+                  <span style="font-size:0.75rem;color:var(--ink-4);font-family:var(--font-mono)">75%</span>
+                </div>
+              </div>
+              <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--rule)">
+                <div style="font-size:0.68rem;color:var(--ink-4);margin-bottom:0.5rem;font-family:var(--font-mono)">
+                  Trend vs Q1</div>
+                <div style="font-size:0.8rem;color:#2D6347">↑ +6 pts overall · Initiative up +11 pts</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MCP -->
+      <div class="case-panel" id="case-mcp">
+        <div>
+          <div class="case-kicker">Architecture · AI · ERPNext</div>
+          <h3 class="case-title">Designing an MCP server that treats ERPNext as a typed API</h3>
+          <div class="case-section-h">The design challenge</div>
+          <p class="case-text">The standard approach to giving an LLM access to ERPNext data is a few generic tools:
+            <code style="font-family:var(--font-mono);font-size:.85em">run_query(sql)</code> or <code
+              style="font-family:var(--font-mono);font-size:.85em">get_doc(doctype, name)</code>. The problem is that
+            generic tools push all the domain knowledge into the prompt — the LLM has to know Frappe's schema, field
+            names, and filter syntax. This is brittle and produces wrong queries often enough to matter.
+          </p>
+          <p class="case-text" style="margin-top:0.75rem">My approach was to build domain-specific tools: instead of
+            <code style="font-family:var(--font-mono);font-size:.85em">get_doc("Purchase Order", name)</code>, the tool
+            is <code
+              style="font-family:var(--font-mono);font-size:.85em">get_open_purchase_orders(month, supplier)</code>. The
+            tool schema encodes the domain knowledge; the LLM just picks the right tool and fills in the parameters.
+          </p>
+          <div class="case-section-h">Structure</div>
+          <p class="case-text">120+ tools organised into modules: HR (leave requests, attendance, payroll), Sales
+            (orders, invoices, customers), Inventory (stock levels, movements, valuation), Accounts (payables,
+            receivables, GL entries), and Manufacturing (work orders, BOM, job cards). Each tool has a typed schema,
+            handles its own error cases, and returns structured data the LLM can reason about.</p>
+          <div class="case-section-h">Security layer</div>
+          <p class="case-text">Context bundles are HMAC-signed so the MCP server can verify they haven't been tampered
+            with. Every tool execution runs under <code
+              style="font-family:var(--font-mono);font-size:.85em">frappe.set_user()</code> so Frappe's document-level
+            and field-level permissions apply natively. The server cannot be used to escalate privileges.</p>
+          <div class="case-section-h">What this enables</div>
+          <div class="case-result-list">
+            <div class="case-result">Reliable tool selection — domain-specific tools reduce schema hallucinations
+              significantly</div>
+            <div class="case-result">Easy to extend — adding a new module means adding a new tool group, not modifying
+              the router</div>
+            <div class="case-result">Secure by design — permissions enforced at execution, not by prompt instructions
+            </div>
+            <div class="case-result">Streaming support for long-running queries</div>
+          </div>
+          <div class="case-section-h">Stack</div>
+          <div class="case-techs-row">
+            <span class="case-tech">MCP Protocol</span>
+            <span class="case-tech">Python</span>
+            <span class="case-tech">Frappe</span>
+            <span class="case-tech">Node.js</span>
+            <span class="case-tech">HMAC Auth</span>
+          </div>
+        </div>
+        <div class="case-visual-pane">
+          <div class="case-visual-card">
+            <div class="cv-bar">
+              <div class="cv-dot" style="background:#FF5F57"></div>
+              <div class="cv-dot" style="background:#FFBD2E"></div>
+              <div class="cv-dot" style="background:#28CA41"></div>
+            </div>
+            <div class="cv-body" style="font-family:var(--font-mono);font-size:0.72rem;line-height:1.9">
+              <div style="color:var(--ink-4);margin-bottom:0.75rem">Request flow</div>
+              <div style="display:flex;flex-direction:column;gap:0.4rem">
+                <div style="background:var(--accent-bg);color:var(--accent);padding:0.45rem 0.65rem;border-radius:4px">
+                  User query → Intent classifier</div>
+                <div style="padding-left:1rem;color:var(--ink-4)">↓ module: "accounts", intent: "overdue_invoices"</div>
+                <div style="background:var(--paper-2);color:var(--ink-2);padding:0.45rem 0.65rem;border-radius:4px">Tool
+                  router → get_overdue_invoices()</div>
+                <div style="padding-left:1rem;color:var(--ink-4)">↓ frappe.set_user(request.user)</div>
+                <div style="background:var(--paper-2);color:var(--ink-2);padding:0.45rem 0.65rem;border-radius:4px">
+                  frappe.get_list() — RBAC enforced</div>
+                <div style="padding-left:1rem;color:var(--ink-4)">↓ structured result</div>
+                <div style="background:var(--accent-bg);color:var(--accent);padding:0.45rem 0.65rem;border-radius:4px">
+                  LLM formats → response to user</div>
+              </div>
+              <div
+                style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--rule);color:var(--ink-4);font-size:0.65rem">
+                HMAC-signed context bundle at every step</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section timeline-section" id="timeline">
+    <div class="section-inner">
+      <div class="section-label">Career timeline</div>
+      <div class="tl-list">
+        <div class="tl-row reveal">
+          <div class="tl-year">2023</div>
+          <div class="tl-content">
+            <div class="tl-role">Intern — Software Development</div>
+            <div class="tl-company">Keepsake Automation · Ahmedabad</div>
+            <p class="tl-desc">Started with Laravel-based internal tools, then moved to ERPNext. Built my first
+              production Frappe module — a custom DocType for tracking machine maintenance schedules — which is still in
+              use.</p>
+          </div>
+        </div>
+        <div class="tl-row reveal">
+          <div class="tl-year">2024</div>
+          <div class="tl-content">
+            <div class="tl-role">Junior Software Developer</div>
+            <div class="tl-company">Keepsake Automation · Ahmedabad</div>
+            <p class="tl-desc">Promoted to full-time. Created welding data management platform —
+              architecture, AWS setup, React frontend, and production deployment. Also began the employee assessment
+              portal and shipped the first wave of manufacturing workflow automations.
+              Went deep on Frappe — complex workflow automation across four
+              departments, portal development. Simultaneously started exploring the MCP protocol and built the first
+              proof-of-concept AI assistant for ERPNext.
+              Leading the AI integration work. The MCP server is in production and used daily.
+              Currently expanding tool coverage to 120+ categories, hardening intent classification, and exploring RAG
+              for unstructured business documents. Also open to new roles in AI-integrated ERP or agentic AI systems.
+            </p>
+          </div>
+        </div>
+        <!-- <div class="tl-row reveal">
+          <div class="tl-year">2024–25</div>
+          <div class="tl-content">
+            <div class="tl-role">ERPNext Developer</div>
+            <div class="tl-company">Keepsake Automation · Ahmedabad</div>
+            <p class="tl-desc">Went deep on Frappe — complex workflow automation across four
+              departments, portal development. Simultaneously started exploring the MCP protocol and built the first
+              proof-of-concept AI assistant for ERPNext.</p>
+          </div>
+        </div>
+        <div class="tl-row reveal">
+          <div class="tl-year">2025–now</div>
+          <div class="tl-content">
+            <div class="tl-now"><span class="live-dot"></span> Current</div>
+            <div class="tl-role">AI + ERP Systems</div>
+            <div class="tl-company">Keepsake Automation · Ahmedabad</div>
+            <p class="tl-desc">Leading the AI integration work. The MCP server is in production and used daily.
+              Currently expanding tool coverage to 120+ categories, hardening intent classification, and exploring RAG
+              for unstructured business documents. Also open to new roles in AI-integrated ERP or agentic AI systems.
+            </p>
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="contact">
+    <div class="section-inner">
+      <div class="section-label">Get in touch</div>
+      <div class="contact-grid">
+        <div class="contact-left reveal-l">
+          <h2>Let's work together</h2>
+          <p>I'm open to full-time roles, freelance projects, and consulting. Particularly interested in ERP + AI
+            integration, agentic systems, and industrial automation work. If you're building something in these spaces —
+            or hiring for it — I'd like to hear from you.</p>
+          <p style="margin-top:1rem">Response time is usually within a day. If you're in Ahmedabad, I'm also happy to
+            meet in person.</p>
+          <div class="contact-links" style="margin-top:2rem">
+            <a href="mailto:ayush@example.com" class="contact-link">
+              <div class="contact-link-icon">✉</div>
+              ayush@example.com
+              <span class="contact-link-arrow">→</span>
+            </a>
+            <a href="https://linkedin.com/in/ayushkumar" target="_blank" class="contact-link">
+              <div class="contact-link-icon">in</div>
+              LinkedIn
+              <span class="contact-link-arrow">→</span>
+            </a>
+            <a href="https://github.com/ayushkumar" target="_blank" class="contact-link">
+              <div class="contact-link-icon" style="font-family:var(--font-mono);font-size:0.75rem">gh</div>
+              GitHub
+              <span class="contact-link-arrow">→</span>
+            </a>
+            <a href="https://calendly.com/ayushkumar" target="_blank" class="contact-link">
+              <div class="contact-link-icon">📅</div>
+              Schedule a call on Calendly
+              <span class="contact-link-arrow">→</span>
+            </a>
+            <button class="contact-link" onclick="downloadResume()"
+              style="border:none;background:transparent;cursor:pointer;text-align:left;width:100%">
+              <div class="contact-link-icon">↓</div>
+              Download resume (PDF)
+              <span class="contact-link-arrow">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="reveal">
+          <div id="cf-success" class="cf-success">
+            <div class="cf-success-icon">✓</div>
+            <h3>Message sent</h3>
+            <p>I'll get back to you within 24 hours.</p>
+          </div>
+          <form id="contact-form" novalidate>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+              <div class="cf-row">
+                <label for="cf-name">Name</label>
+                <input type="text" id="cf-name" placeholder="Your name" required />
+                <div class="cf-error" id="err-name">Please enter your name.</div>
+              </div>
+              <div class="cf-row">
+                <label for="cf-email">Email</label>
+                <input type="email" id="cf-email" placeholder="you@company.com" required />
+                <div class="cf-error" id="err-email">Valid email required.</div>
+              </div>
+            </div>
+            <div class="cf-row">
+              <label for="cf-type">What's this about?</label>
+              <select id="cf-type">
+                <option value="">Select...</option>
+                <option>Full-time role</option>
+                <option>Freelance project</option>
+                <option>ERPNext consulting</option>
+                <option>AI integration project</option>
+                <option>Just want to connect</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="cf-row">
+              <label for="cf-msg">Message</label>
+              <textarea id="cf-msg" placeholder="Tell me what you're building..." required></textarea>
+              <div class="cf-error" id="err-msg">Please write a message.</div>
+            </div>
+            <button type="submit" class="cf-submit">Send message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Ayush Kumar</div>
+      <div class="footer-links">
+        <a href="#work">Work</a>
+        <a href="#stack">Stack</a>
+        <a href="#cases">Case Studies</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-copy">Ahmedabad, 2025</div>
+    </div>
+  </footer>
+
+  <button id="back-top" title="Back to top">↑</button>
+
+  <script>
+    /* PROGRESS BAR */
+    const prog = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const d = document.documentElement;
+      prog.style.width = (d.scrollTop / (d.scrollHeight - d.clientHeight) * 100) + '%';
+    });
+
+    /* BACK TO TOP */
+    const bt = document.getElementById('back-top');
+    window.addEventListener('scroll', () => bt.classList.toggle('visible', scrollY > 500));
+    bt.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    /* MOBILE NAV */
+    const ham = document.getElementById('hamburger');
+    const mob = document.getElementById('mobile-menu');
+    ham.onclick = () => mob.classList.toggle('open');
+    function closeMobile() { mob.classList.remove('open'); }
+
+    /* NAV ACTIVE */
+    const sections = document.querySelectorAll('section[id], div.hero');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const navObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(l => {
+            l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => navObs.observe(s));
+
+    /* SCROLL REVEALS */
+    const reveals = document.querySelectorAll('.reveal, .reveal-l');
+    const revObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    reveals.forEach(r => revObs.observe(r));
+
+    /* CASE STUDY TABS */
+    document.querySelectorAll('.case-tab').forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll('.case-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.case-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        const panel = document.getElementById('case-' + tab.dataset.case);
+        if (panel) panel.classList.add('active');
+      };
+    });
+
+    /* CONTACT FORM */
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      let valid = true;
+      document.querySelectorAll('.cf-error').forEach(el => el.style.display = 'none');
+      const name = document.getElementById('cf-name');
+      const email = document.getElementById('cf-email');
+      const msg = document.getElementById('cf-msg');
+      if (!name.value.trim()) { document.getElementById('err-name').style.display = 'block'; valid = false; }
+      if (!email.value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) { document.getElementById('err-email').style.display = 'block'; valid = false; }
+      if (!msg.value.trim()) { document.getElementById('err-msg').style.display = 'block'; valid = false; }
+      if (valid) {
+        this.style.display = 'none';
+        document.getElementById('cf-success').style.display = 'block';
+      }
+    });
+
+    /* RESUME */
+    function downloadResume() {
+      alert('Replace this with the actual resume PDF URL.');
+    }
+  </script>
+</body>
+
+</html>
